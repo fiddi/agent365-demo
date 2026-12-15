@@ -32,7 +32,8 @@ the cross-tenant identity setup before any real code is written.
 - [x] Blueprint secret rotated: new secret created directly into Key Vault (`blueprint-client-secret`), CLI-shown secret deleted.
       App settings reference it via Key Vault reference.
 - [x] GitHub OIDC: user-assigned identity `dsc-p1-github-agent365-uaid` with federated credential
-      `repo:fiddi/agent365-demo:environment:demo` (Website Contributor on the web app); secrets in GitHub environment `demo`.
+      `repo:fiddi/agent365-demo:environment:demo` plus GitHub's ID-based form
+      `repo:fiddi@9638844/agent365-demo@1457687351:environment:demo` (GitHub switched to it; the legacy one alone fails with AADSTS700213) (Website Contributor on the web app); secrets in GitHub environment `demo`.
 - [x] Workflows: `ci.yml` (build + bicep + placeholder check), `deploy.yml` (publish → App Service, health check).
 - [x] Deploy with `infra/deploy.sh` (reads `.env`); `infra/deploy.sh what-if` for a dry run.
 

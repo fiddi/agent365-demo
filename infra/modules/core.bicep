@@ -11,6 +11,8 @@ param openAiEndpoint string
 param chatDeploymentName string
 param agentUpn string = ''
 param githubRepo string
+@description('Optional: owner@ownerId/repo@repoId – GitHub\'s ID-based OIDC subject format')
+param githubRepoWithIds string = ''
 param deployerObjectId string
 
 var roles = {
@@ -65,6 +67,19 @@ resource githubFic 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedId
     subject: 'repo:${githubRepo}:environment:demo'
     audiences: [ 'api://AzureADTokenExchange' ]
   }
+}
+
+// GitHub now issues OIDC subjects with immutable owner/repo IDs (repo:owner@id/name@id:...).
+// Federated credentials on one identity can't be written in parallel, hence dependsOn.
+resource githubFicIds 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials@2023-01-31' = if (!empty(githubRepoWithIds)) {
+  parent: githubIdentity
+  name: 'github-environment-demo-ids'
+  properties: {
+    issuer: 'https://token.actions.githubusercontent.com'
+    subject: 'repo:${githubRepoWithIds}:environment:demo'
+    audiences: [ 'api://AzureADTokenExchange' ]
+  }
+  dependsOn: [ githubFic ]
 }
 
 // ---------- Key Vault (RBAC) ----------

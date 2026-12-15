@@ -30,6 +30,9 @@ param agentUpn string = ''
 @description('GitHub repo (owner/name) allowed to deploy via OIDC')
 param githubRepo string = 'fiddi/agent365-demo'
 
+@description('Same repo in GitHub\'s ID-based OIDC subject format: owner@ownerId/name@repoId')
+param githubRepoWithIds string = 'fiddi@9638844/agent365-demo@1457687351'
+
 @description('Object ID of the deploying user – gets Key Vault Secrets Officer')
 param deployerObjectId string
 
@@ -61,6 +64,7 @@ module core 'modules/core.bicep' = {
     openAiEndpoint: 'https://${openAiAccountName}.openai.azure.com/'
     chatDeploymentName: chatDeploymentName
     githubRepo: githubRepo
+    githubRepoWithIds: githubRepoWithIds
     agentUpn: agentUpn
     deployerObjectId: deployerObjectId
   }
