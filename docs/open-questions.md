@@ -5,7 +5,7 @@
 | # | Topic | Decision |
 |---|-------|----------|
 | D1 | Stack | .NET 10 |
-| D2 | LLM | Azure OpenAI – existing account `dsc-p1-model-eo3aez4xziljo`, new deployment `agent365-chat` |
+| D2 | LLM | Central Foundry `dsc-p1-cog-foundry01`, existing deployment `gpt-5.4-mini` (DataZoneStandard, EU); access via managed identity only |
 | D3 | Licensing | M365 tenant is Frontier-enabled; Agent 365, Copilot and Office E5 seats available |
 | D4 | Repository | `fiddi/agent365-demo`, public, **no IDs committed** (`.env` + GitHub secrets) |
 | D5 | Naming | `dsc-p1-<type>-agent365`, Switzerland North |

@@ -51,8 +51,8 @@ gid=$(curl -sS --fail -H "Authorization: Bearer $tok" "$G/v1.0/groups?\$filter=m
 if $YES; then (cd "$root/src/DemoAgent" && a365 cleanup blueprint -y); else echo "DRY: a365 cleanup blueprint -y   (blueprint app + SP + secrets)"; fi
 
 echo "== 2. Azure (backend subscription)"
-run az cognitiveservices account deployment delete --subscription "$AZURE_SUBSCRIPTION_ID" \
-    -g "$AZURE_OPENAI_RESOURCE_GROUP" -n "$AZURE_OPENAI_ACCOUNT" --deployment-name agent365-chat
+# The model lives on the central Foundry (dsc-p1-cog-foundry01) and is shared – never delete it here.
+# The agent's role assignment there is removed with its managed identity (orphaned assignment, harmless).
 run az group delete --subscription "$AZURE_SUBSCRIPTION_ID" -n "${AZURE_RESOURCE_GROUP:-dsc-p1-rg-agent365}" --yes
 echo "   note: Key Vault stays soft-deleted for 7 days; purge with"
 echo "   az keyvault purge --subscription <sub> -n dsc-p1-kv-agent365"

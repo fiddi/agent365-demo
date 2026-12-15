@@ -27,7 +27,8 @@ the cross-tenant identity setup before any real code is written.
 
 - [x] `infra/main.bicep` (subscription scope) + `modules/core.bicep`: RG `dsc-p1-rg-agent365`, App Service B1 Linux (.NET 10),
       UAMI, Key Vault (RBAC), Storage (no shared key), Log Analytics + App Insights.
-- [x] `modules/openai-deployment.bicep`: deployment `agent365-chat` (gpt-5.4-mini, GlobalStandard 50) on the existing AOAI account.
+- [x] `modules/foundry-access.bicep`: role on the central Foundry `dsc-p1-cog-foundry01`; the agent uses its existing `gpt-5.4-mini`
+      deployment (2026-12-15; replaced the dedicated `agent365-chat` deployment on the old AOAI account).
 - [x] RBAC: app UAMI → `Cognitive Services OpenAI User`, `Storage Blob Data Contributor`, `Key Vault Secrets User`.
 - [x] Blueprint secret rotated: new secret created directly into Key Vault (`blueprint-client-secret`), CLI-shown secret deleted.
       App settings reference it via Key Vault reference.
