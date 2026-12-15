@@ -18,6 +18,4 @@ az deployment sub "${cmd[0]}" "${cmd[@]:1}" \
     blueprintClientId="$A365_BLUEPRINT_ID" \
     agentId="${A365_AGENT_ID:-}" \
     agentUpn="${AGENT_UPN:-}" \
-    openAiAccountName="$AZURE_OPENAI_ACCOUNT" \
-    openAiResourceGroup="$AZURE_OPENAI_RESOURCE_GROUP" \
     deployerObjectId="$deployer"

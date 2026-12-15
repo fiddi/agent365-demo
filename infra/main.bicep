@@ -16,13 +16,11 @@ param blueprintClientId string
 @description('Agent identity ID (agentic app instance)')
 param agentId string = ''
 
-@description('Existing Azure OpenAI account to reuse')
-param openAiAccountName string
-param openAiResourceGroup string
-param chatDeploymentName string = 'agent365-chat'
-param chatModelName string = 'gpt-5.4-mini'
-param chatModelVersion string = '2026-03-17'
-param chatCapacity int = 50
+@description('Central Foundry (AI Services) account – shared AI infrastructure, not managed here')
+param foundryAccountName string = 'dsc-p1-cog-foundry01'
+param foundryResourceGroup string = 'dsc-p1-rg-foundry'
+@description('Existing model deployment on the central Foundry account')
+param chatDeploymentName string = 'gpt-5.4-mini'
 
 @description('UPN of the agent user (loop guard: never answer own mails)')
 param agentUpn string = ''
@@ -61,7 +59,7 @@ module core 'modules/core.bicep' = {
     a365TenantId: a365TenantId
     blueprintClientId: blueprintClientId
     agentId: agentId
-    openAiEndpoint: 'https://${openAiAccountName}.openai.azure.com/'
+    openAiEndpoint: 'https://${foundryAccountName}.cognitiveservices.azure.com/'
     chatDeploymentName: chatDeploymentName
     githubRepo: githubRepo
     githubRepoWithIds: githubRepoWithIds
@@ -70,15 +68,11 @@ module core 'modules/core.bicep' = {
   }
 }
 
-module model 'modules/openai-deployment.bicep' = {
-  scope: resourceGroup(openAiResourceGroup)
-  name: 'openai-deployment'
+module foundry 'modules/foundry-access.bicep' = {
+  scope: resourceGroup(foundryResourceGroup)
+  name: 'foundry-access'
   params: {
-    accountName: openAiAccountName
-    deploymentName: chatDeploymentName
-    modelName: chatModelName
-    modelVersion: chatModelVersion
-    capacity: chatCapacity
+    accountName: foundryAccountName
     appPrincipalId: core.outputs.appIdentityPrincipalId
   }
 }

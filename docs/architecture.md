@@ -91,7 +91,7 @@ flowchart TB
 
   subgraph Azure["Azure – backend subscription (dsc-p1-rg-agent365)"]
     App["Agent backend<br/>ASP.NET Core .NET 10<br/>App Service (Linux)<br/>/api/messages"]
-    AOAI["Azure OpenAI (Foundry)<br/>gpt-4.1 / gpt-5 deployment"]
+    AOAI["Central Foundry (EU data zone)<br/>gpt-5.4-mini deployment"]
     KV["Key Vault<br/>(config, optional certs)"]
     State["Storage Account<br/>conversation state"]
     AppI["Application Insights<br/>+ Log Analytics"]
@@ -179,7 +179,7 @@ Because the agent lives in a different tenant, `a365.config.json` uses `"needDep
 and the CLI only manages the blueprint/registration, not the Azure infrastructure.
 
 Naming convention: `dsc-p1-<type>-agent365` (storage accounts without dashes: `dscp1stagent365`).
-Region: **Switzerland North** for everything. Tags: `workload=agent365`, `environment=demo`, `owner=dsc`.
+Region: **Switzerland North** for the agent backend; the model runs on the central Foundry in Sweden Central (EU data zone). Tags: `workload=agent365`, `environment=demo`, `owner=dsc`.
 
 | Resource | Name | SKU (demo) | Purpose |
 |----------|------|-----------|---------|
@@ -192,7 +192,7 @@ Region: **Switzerland North** for everything. Tags: `workload=agent365`, `enviro
 | Log Analytics | `dsc-p1-log-agent365` | PAYG | |
 | Application Insights | `dsc-p1-appi-agent365` | – | technical telemetry |
 | GitHub deploy identity | `dsc-p1-github-agent365-uaid` | – | OIDC federated credential for GitHub Actions |
-| Azure OpenAI (**existing, reused**) | `dsc-p1-model-eo3aez4xziljo` in `dsc-p1-rg-msftaihub` | S0 | new deployment `agent365-chat` (`gpt-5.4-mini`, GlobalStandard) |
+| Central Foundry (**shared, not managed here**) | `dsc-p1-cog-foundry01` (project `dsc-p1-proj-central`) in `dsc-p1-rg-foundry` | S0, DataZoneStandard | existing deployment `gpt-5.4-mini`; this repo only grants the app identity `Cognitive Services OpenAI User` |
 
 ## 6. Security & governance
 
@@ -232,7 +232,7 @@ Region: **Switzerland North** for everything. Tags: `workload=agent365`, `enviro
 | AD-05 | Blueprint in the M365 tenant (multitenant flag), secret in Key Vault → later cross-tenant MI FIC | Agent 365 is enabled only in the M365 tenant; the CLI creates the blueprint there (Phase 0 finding). |
 | AD-06 | App Service over Container Apps | Simplest always-on HTTPS host for a demo (confirmed by the sponsor). |
 | AD-07 | `needDeployment: false`, infra via Bicep | Azure resources live in a different tenant than the agent registration. |
-| AD-08 | Reuse existing Azure OpenAI account `dsc-p1-model-eo3aez4xziljo` | Sponsor decision; add a dedicated deployment instead of a new account. |
+| AD-08 | Use the central Foundry `dsc-p1-cog-foundry01` and its existing `gpt-5.4-mini` deployment (2026-12-15) | Sponsor decision: central AI infrastructure; EU data zone instead of GlobalStandard, key auth disabled. Replaces the earlier dedicated deployment on `dsc-p1-model-eo3aez4xziljo`. |
 | AD-09 | Reactive **and** proactive behaviour | Sponsor decision: welcome mail on install, follow-up mails. |
 | AD-10 | Branch + PR per phase | Sponsor decision. |
 | AD-11 | Agent identity + agent user created via Microsoft Graph (`scripts/create-agent-user.py`) | Admin center activation blocked by a SKU mismatch in the default policy template (R4); support ticket open. |
